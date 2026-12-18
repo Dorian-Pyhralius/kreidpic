@@ -28,6 +28,13 @@
             -webkit-user-drag: none;
         }
 
+        #video {
+            width: 100vw;
+            height: 100vh;
+            object-fit: contain;
+            background: black;
+        }
+
         .swiper-wrapper-button__prev,
         .swiper-wrapper-button__next {
             position: fixed;
@@ -94,7 +101,10 @@
 
 <body>
 
-    <img id="photo" src="" alt="Gallery photograph">
+    <div id="viewer">
+        <img id="photo">
+        <video id="video" autoplay muted loop playsinline></video>
+    </div>
 
     <button
         class="swiper-wrapper-button__prev"
@@ -143,8 +153,27 @@
         const counter = document.getElementById("counter");
 
         function showPhoto() {
-            photo.src = randomizedImages[currentIndex];
-
+            const item = randomizedImages[currentIndex];
+        
+            const photo = document.getElementById("photo");
+            const video = document.getElementById("video");
+        
+            if (item.type === "image") {
+                video.pause();
+                video.removeAttribute("src");
+                video.load();
+        
+                photo.src = item.src;
+                photo.style.display = "block";
+                video.style.display = "none";
+            } else {
+                photo.style.display = "none";
+        
+                video.src = item.src;
+                video.style.display = "block";
+                video.load();
+                video.play();
+            }
         }
 
         function nextPhoto() {
