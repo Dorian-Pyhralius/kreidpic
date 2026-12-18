@@ -111,5 +111,5 @@ const images = [
     "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/cjkomfg8.jpg",
     "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/cjkomfg9.jpg",
     "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/cjkomfg10.jpg",
-    "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/cjkomfg.11jpg",
+    "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/cjkomfg11.jpg",
 ];
