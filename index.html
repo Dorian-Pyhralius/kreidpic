@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>#kreidpic</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #000;
+        }
+
+        #photo {
+            width: 100vw;
+            height: 100vh;
+            object-fit: contain;
+            display: block;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .swiper-wrapper-button__prev,
+        .swiper-wrapper-button__next {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+
+            width: 48px;
+            height: 64px;
+            border: none;
+            background: rgba(0, 0, 0, 0.35);
+            color: white;
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .swiper-wrapper-button__prev {
+            left: 0;
+        }
+
+        .swiper-wrapper-button__next {
+            right: 0;
+        }
+
+        .swiper-wrapper-button__prev:hover,
+        .swiper-wrapper-button__next:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .arrow {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+        }
+
+        #counter {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            text-shadow: 0 1px 4px black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <img id="photo" src="" alt="Gallery photograph">
+
+    <button
+        class="swiper-wrapper-button__prev"
+        aria-label="Previous slide"
+        onclick="previousPhoto()">
+
+        <span class="sr-only">Previous</span>
+
+        <svg class="arrow" viewBox="0 0 24 24">
+            <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+    </button>
+
+    <button
+        class="swiper-wrapper-button__next"
+        aria-label="Next slide"
+        onclick="nextPhoto()">
+
+        <span class="sr-only">Next</span>
+
+        <svg class="arrow" viewBox="0 0 24 24">
+            <path d="M9 18l6-6-6-6"></path>
+        </svg>
+    </button>
+
+   
+
+    <script src="images.js"></script>
+
+    <script>
+        function shuffle(array) {
+            const result = [...array];
+
+            for (let i = result.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [result[i], result[j]] = [result[j], result[i]];
+            }
+
+            return result;
+        }
+
+        const randomizedImages = shuffle(images);
+        let currentIndex = 0;
+
+        const photo = document.getElementById("photo");
+        const counter = document.getElementById("counter");
+
+        function showPhoto() {
+            photo.src = randomizedImages[currentIndex];
+
+        }
+
+        function nextPhoto() {
+            currentIndex =
+                (currentIndex + 1) % randomizedImages.length;
+
+            showPhoto();
+        }
+
+        function previousPhoto() {
+            currentIndex =
+                (currentIndex - 1 + randomizedImages.length)
+                % randomizedImages.length;
+
+            showPhoto();
+        }
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "ArrowRight") nextPhoto();
+            if (event.key === "ArrowLeft") previousPhoto();
+        });
+
+        let touchStartX = 0;
+
+        document.addEventListener("touchstart", function(event) {
+            touchStartX = event.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.addEventListener("touchend", function(event) {
+            const difference =
+                event.changedTouches[0].screenX - touchStartX;
+
+            if (Math.abs(difference) > 50) {
+                if (difference < 0) nextPhoto();
+                else previousPhoto();
+            }
+        }, { passive: true });
+
+        if (randomizedImages.length > 0) {
+            showPhoto();
+        }
+    </script>
+
+</body>
+</html>
