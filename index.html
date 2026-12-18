@@ -143,7 +143,16 @@
             "piano.mp4",
             "dumb.mp4",
             "russian.mp4",
-            "gesture.mp4"
+            "gesture.mp4",
+            "blow.mp4",
+            "bookclub.mp4",
+            "curls.mp4",
+            "hold.mp4",
+            "iworkhere.mp4",
+            "kid.mp4",
+            "kreiderpic.mp4",
+            "punch.mp4",
+            "swear.mp4"
         ].map(filename =>
             `https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/vid/${filename}`
         );
@@ -209,6 +218,7 @@
         // Enter short-video mode
         function enterShorts() {
             mode = "shorts";
+            randomizedShorts.splice(0, randomizedShorts.length, ...shuffle(shorts));
             shortsIndex = 0;
             showShort();
         }
