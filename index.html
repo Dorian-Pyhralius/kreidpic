@@ -104,7 +104,7 @@
 
     <div id="viewer">
         <img id="photo">
-        <video id="video" autoplay muted loop playsinline></video>
+        <video id="video" autoplay loop playsinline></video>
     </div>
 
     <button
@@ -135,7 +135,19 @@
 
     <script src="images.js"></script>
 
+    
     <script>
+        // Short-video feed
+        const shorts = [
+            "pool.mp4",
+            "piano.mp4",
+            "dumb.mp4",
+            "russian.mp4",
+            "gesture.mp4"
+        ].map(filename =>
+            `https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/vid/${filename}`
+        );
+
         function shuffle(array) {
             const result = [...array];
 
@@ -148,34 +160,68 @@
         }
 
         const randomizedImages = shuffle(images);
+        const randomizedShorts = shuffle(shorts);
+
         let currentIndex = 0;
+        let shortsIndex = 0;
+        let mode = "gallery";
 
+        const photo = document.getElementById("photo");
+        const video = document.getElementById("video");
 
-
+        // Display a picture-gallery item
         function showPhoto() {
             const item = randomizedImages[currentIndex];
-        
-            const photo = document.getElementById("photo");
-            const video = document.getElementById("video");
-        
+
+            video.pause();
+            video.removeAttribute("src");
+            video.load();
+
             if (item.type === "image") {
-                video.pause();
-                video.removeAttribute("src");
-                video.load();
-        
                 photo.src = item.src;
                 photo.style.display = "block";
                 video.style.display = "none";
             } else {
                 photo.style.display = "none";
-        
+
                 video.src = item.src;
                 video.style.display = "block";
                 video.load();
-                video.play();
+
+                
             }
         }
 
+        // Display a short video
+        function showShort() {
+            photo.style.display = "none";
+
+            video.pause();
+            video.src = randomizedShorts[shortsIndex];
+            video.style.display = "block";
+            video.load();
+
+            video.play().catch(error => {
+                console.log("Short playback failed:", error);
+            });
+        }
+
+        // Enter short-video mode
+        function enterShorts() {
+            mode = "shorts";
+            shortsIndex = 0;
+            showShort();
+        }
+
+        // Return to picture gallery
+        function enterGallery() {
+            mode = "gallery";
+
+            video.pause();
+            showPhoto();
+        }
+
+        // Picture navigation
         function nextPhoto() {
             currentIndex =
                 (currentIndex + 1) % randomizedImages.length;
@@ -191,27 +237,102 @@
             showPhoto();
         }
 
+        // Short-video navigation
+        function nextShort() {
+            shortsIndex = (shortsIndex + 1) % randomizedShorts.length;
+            showShort();
+        }
+
+        function previousShort() {
+            if (shortsIndex === 0) {
+                enterGallery();
+            } else {
+                shortsIndex--;
+                showShort();
+            }
+        }
+
+        // Keyboard controls
         document.addEventListener("keydown", function(event) {
-            if (event.key === "ArrowRight") nextPhoto();
-            if (event.key === "ArrowLeft") previousPhoto();
+            if (event.key === "ArrowRight") {
+                event.preventDefault();
+
+                if (mode === "gallery") nextPhoto();
+            }
+
+            if (event.key === "ArrowLeft") {
+                event.preventDefault();
+
+                if (mode === "gallery") previousPhoto();
+            }
+
+            if (event.key === "ArrowDown") {
+                event.preventDefault();
+
+                if (mode === "gallery") {
+                    enterShorts();
+                } else {
+                    nextShort();
+                }
+            }
+
+            if (event.key === "ArrowUp") {
+                event.preventDefault();
+
+                if (mode === "shorts") previousShort();
+            }
+
+            if (event.key === "Escape" && mode === "shorts") {
+                enterGallery();
+            }
         });
 
+        // Touch controls
         let touchStartX = 0;
+        let touchStartY = 0;
 
         document.addEventListener("touchstart", function(event) {
             touchStartX = event.changedTouches[0].screenX;
+            touchStartY = event.changedTouches[0].screenY;
         }, { passive: true });
 
         document.addEventListener("touchend", function(event) {
-            const difference =
+            const differenceX =
                 event.changedTouches[0].screenX - touchStartX;
 
-            if (Math.abs(difference) > 50) {
-                if (difference < 0) nextPhoto();
-                else previousPhoto();
+            const differenceY =
+                event.changedTouches[0].screenY - touchStartY;
+
+            // Detect the dominant swipe direction
+            if (Math.max(Math.abs(differenceX), Math.abs(differenceY)) < 50) {
+                return;
+            }
+
+            if (Math.abs(differenceY) > Math.abs(differenceX)) {
+
+                // Vertical gestures
+                if (mode === "gallery" && differenceY < 0) {
+                    enterShorts();
+                } else if (mode === "shorts") {
+                    if (differenceY < 0) {
+                        nextShort();
+                    } else {
+                        previousShort();
+                    }
+                }
+
+            } else if (mode === "gallery") {
+
+                // Horizontal gestures in picture gallery
+                if (differenceX < 0) {
+                    nextPhoto();
+                } else {
+                    previousPhoto();
+                }
             }
         }, { passive: true });
 
+        // Initial display
         if (randomizedImages.length > 0) {
             showPhoto();
         }
