@@ -7,7 +7,7 @@ const images = [
             "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/benchpress.jpg",
             "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/bitchcantholdhimself.jpg",
             "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/boi.jpg",
-            "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/boy.png",
+            
             "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/boyfriend.jpg",
             "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/brr.jpg",
             "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/brrrr.jpg",
@@ -31,7 +31,7 @@ const images = [
             "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/hashtagwow.jpg",
             "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/hehe.jpg",
             "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/hike.jpg",
-            "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/hu.png",
+            
             "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/hug.jpg",
             "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/jolly.jpg",
             "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/jryoung.jpg",
