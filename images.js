@@ -100,5 +100,16 @@ const images = [
     "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/sculp.jpg",
     "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/shy.jpg",
     "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/whateversohereisacarey.jpg",
-    "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/you.jpg"
+    "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/you.jpg",
+    "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/cjkomfg1.jpg",
+    "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/cjkomfg2.jpg",
+    "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/cjkomfg3.jpg",
+    "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/cjkomfg4.jpg",
+    "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/cjkomfg5.jpg",
+    "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/cjkomfg6.jpg",
+    "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/cjkomfg7.jpg",
+    "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/cjkomfg8.jpg",
+    "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/cjkomfg9.jpg",
+    "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/cjkomfg10.jpg",
+    "https://raw.githubusercontent.com/Dorian-Pyhralius/kreidaset/main/cjkomfg.11jpg",
 ];
