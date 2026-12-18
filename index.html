@@ -33,6 +33,7 @@
             height: 100vh;
             object-fit: contain;
             background: black;
+            display: none;
         }
 
         .swiper-wrapper-button__prev,
@@ -149,8 +150,7 @@
         const randomizedImages = shuffle(images);
         let currentIndex = 0;
 
-        const photo = document.getElementById("photo");
-        const counter = document.getElementById("counter");
+
 
         function showPhoto() {
             const item = randomizedImages[currentIndex];
